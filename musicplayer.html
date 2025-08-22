@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Music Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+      background: #f4f4f4;
+    }
+    .player-container {
+      background: #fff;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h1 { margin-bottom: 20px; }
+    audio { width: 100%; margin-bottom: 20px; }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #3498db;
+      color: white;
+    }
+    button:hover { background-color: #2980b9; }
+    #song-name { font-weight: bold; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <div class="player-container">
+    <h1>Music Player</h1>
+    <div id="song-name">Select a song</div>
+    <audio id="audio" controls>
+      Your browser does not support the audio element.
+    </audio>
+    <div>
+      <button id="prev">Prev</button>
+      <button id="next">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const songs = [
+      {name: "Song 1", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+      {name: "Song 2", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+      {name: "Song 3", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"}
+    ];
+
+    let currentSong = 0;
+    const audio = document.getElementById('audio');
+    const songName = document.getElementById('song-name');
+
+    function loadSong(index) {
+      audio.src = songs[index].src;
+      songName.textContent = songs[index].name;
+      audio.play();
+    }
+
+    document.getElementById('next').addEventListener('click', () => {
+      currentSong = (currentSong + 1) % songs.length;
+      loadSong(currentSong);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      currentSong = (currentSong - 1 + songs.length) % songs.length;
+      loadSong(currentSong);
+    });
+
+    // Initialize
+    loadSong(currentSong);
+  </script>
+</body>
+</html>
